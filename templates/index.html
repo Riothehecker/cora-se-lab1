@@ -3,55 +3,342 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CORA turns customer reviews into sentiment, themes and urgency insights.">
-  <title>CORA · Customer Opinion &amp; Review Analytics</title>
+  <meta name="description" content="CORA turns customer reviews into sentiment, theme and urgency insights with Google Gemini.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f120f" media="(prefers-color-scheme: dark)">
+  <title>CORA - Customer Opinion &amp; Review Analytics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317624f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
-<body>
+<body data-chart-cdn="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      data-chart-fallback="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="CORA home">
+      <a class="brand" href="/" aria-label="CORA - Customer Opinion and Review Analytics, home">
         <span class="brand-mark" aria-hidden="true">C</span>
         <span class="brand-copy">
           <strong>CORA</strong>
           <span>Customer Opinion &amp; Review Analytics</span>
         </span>
       </a>
-      <span id="service-status" class="status" data-state="checking" role="status">Checking server…</span>
+      <div class="topbar-right">
+        <span class="term-chip">SE Lab 1 &middot; NMIMS</span>
+        <span id="service-status" class="status" data-state="checking" role="status">Checking server...</span>
+      </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">Software Engineering Lab 1 · v1</p>
-        <h1 id="page-title">Customer feedback, turned into a clear picture.</h1>
-        <p class="lede">
-          CORA will take reviews, extract sentiment, themes and urgency with Gemini,
-          and present the results in one dashboard. The project skeleton is ready;
-          the pipeline, API and dashboard come next.
-        </p>
+        <div class="hero-copy">
+          <p class="eyebrow">Customer intelligence workspace</p>
+          <h1 id="page-title">Turn raw feedback into a clear customer picture.</h1>
+          <p class="lede">
+            Upload reviews and let Google Gemini read them. CORA turns free-text feedback into
+            sentiment, recurring themes and urgency, then pulls the signal into one live dashboard.
+          </p>
+        </div>
+        <aside class="hero-steps" aria-label="How CORA works">
+          <p class="hero-steps-title">Review to signal, in three steps</p>
+          <ol class="steps-list">
+            <li>
+              <span class="steps-num" aria-hidden="true">1</span>
+              <div><strong>Add</strong><span>Upload a CSV or paste reviews, one per line.</span></div>
+            </li>
+            <li>
+              <span class="steps-num" aria-hidden="true">2</span>
+              <div><strong>Analyze</strong><span>Gemini labels sentiment, score, themes and urgency.</span></div>
+            </li>
+            <li>
+              <span class="steps-num" aria-hidden="true">3</span>
+              <div><strong>Read</strong><span>Scan the headline numbers, charts and feedback table.</span></div>
+            </li>
+          </ol>
+        </aside>
       </section>
 
-      <section class="card" aria-labelledby="skeleton-title">
-        <div class="card-head">
-          <h2 id="skeleton-title">Skeleton status</h2>
-          <span class="pill">Step 2 of 6</span>
+      <!-- 01 Intake -->
+      <section class="section" id="intake" aria-labelledby="intake-title">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="step-badge" aria-hidden="true">01</span>
+            <div>
+              <h2 id="intake-title">Add reviews</h2>
+              <p class="section-desc">Bring in a CSV file or paste reviews straight from a survey export or inbox.</p>
+            </div>
+          </div>
         </div>
-        <ul class="checklist">
-          <li data-done="true">Flask app shell and health check</li>
-          <li data-done="true">SQLite schema for batches and reviews</li>
-          <li data-done="true">20 sample reviews in <code>data/sample_reviews.csv</code></li>
-          <li data-done="false">Gemini analysis pipeline with strict JSON validation</li>
-          <li data-done="false">Upload, analyze and results API routes</li>
-          <li data-done="false">Single-page dashboard with charts and states</li>
-        </ul>
+
+        <div class="card intake-card">
+          <div class="tabs" role="tablist" aria-label="Review intake method">
+            <button type="button" class="tab" role="tab" id="tab-csv" data-tab="csv"
+                    aria-controls="panel-csv" aria-selected="true" tabindex="0">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+              Upload CSV
+            </button>
+            <button type="button" class="tab" role="tab" id="tab-paste" data-tab="paste"
+                    aria-controls="panel-paste" aria-selected="false" tabindex="-1">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 12h8"/><path d="M8 16h6"/></svg>
+              Paste reviews
+            </button>
+          </div>
+
+          <form id="intake-form" class="intake-form" novalidate>
+            <div class="tab-panel" id="panel-csv" role="tabpanel" aria-labelledby="tab-csv">
+              <div class="dropzone" id="dropzone" data-dragging="false">
+                <input class="visually-hidden" type="file" id="csv-file" name="file" accept=".csv,text/csv" aria-describedby="csv-hint">
+                <label class="dropzone-target" for="csv-file" id="dropzone-label">
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  </span>
+                  <span class="dropzone-copy">
+                    <strong id="dropzone-title">Choose a CSV file</strong>
+                    <span>or drag and drop it here</span>
+                  </span>
+                </label>
+              </div>
+              <div class="file-chip" id="file-chip" hidden>
+                <span class="file-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                </span>
+                <span class="file-chip-copy">
+                  <strong id="file-name"></strong>
+                  <span id="file-meta"></span>
+                </span>
+                <button type="button" class="icon-button" id="file-remove" aria-label="Remove chosen file">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <p class="hint" id="csv-hint">
+                Header row must be exactly <code>review_id,text</code>. UTF-8 CSV, up to 1 MB and 200 reviews per batch.
+              </p>
+            </div>
+
+            <div class="tab-panel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+              <label class="field-label" for="paste-text">Paste reviews, one per line</label>
+              <textarea id="paste-text" class="textarea" rows="7" spellcheck="true"
+                        aria-describedby="paste-count paste-hint"
+                        placeholder="The delivery arrived early and the packaging was perfect.&#10;My order was three days late and the box was crushed."></textarea>
+              <div class="field-meta">
+                <span class="count-hint" id="paste-count" data-over="false">0 review lines &middot; 0 characters</span>
+                <span class="hint" id="paste-hint">Each non-empty line becomes one review. Up to 200 lines per batch.</span>
+              </div>
+            </div>
+
+            <div class="feedback" id="intake-feedback" role="status" hidden>
+              <span class="feedback-icon" aria-hidden="true"></span>
+              <span class="feedback-text"></span>
+            </div>
+
+            <div class="intake-actions">
+              <button type="submit" class="btn btn-primary" id="add-reviews" data-loading="false">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label" id="add-reviews-label">Add reviews</span>
+              </button>
+              <p class="intake-aside">Reviews are saved first. Analysis runs separately in step 02, so nothing is sent to Gemini until you ask.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 02 Analyze -->
+      <section class="section" id="analyze" aria-labelledby="analyze-title">
+        <div class="card analyze-card">
+          <div class="section-title-group">
+            <span class="step-badge step-badge--accent" aria-hidden="true">02</span>
+            <div>
+              <h2 id="analyze-title">Run analysis</h2>
+              <p class="section-desc">Gemini reads every pending review and returns a sentiment, a score from -1 to +1, themes and an urgency level. Around 20 reviews can take 20&ndash;30 seconds.</p>
+            </div>
+          </div>
+
+          <div class="analyze-status-row">
+            <p class="queue-status" id="queue-status" role="status" aria-live="polite">No pending reviews tracked yet. Add reviews above, or run analysis to process anything already waiting on the server.</p>
+            <button type="button" class="btn btn-primary btn-lg" id="run-analysis" data-loading="false">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M12 18v3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 18.4 2.1-2.1"/><path d="m16.3 7.7 2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+              <span class="btn-label" id="run-analysis-label">Run analysis</span>
+            </button>
+          </div>
+          <div class="progress" id="analyze-progress" aria-hidden="true" hidden><span class="progress-bar"></span></div>
+          <div class="feedback" id="analyze-feedback" role="status" hidden>
+            <span class="feedback-icon" aria-hidden="true"></span>
+            <span class="feedback-text"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Results -->
+      <section class="section" id="results" aria-labelledby="results-title" data-state="loading">
+        <div class="section-head results-head">
+          <div class="section-title-group">
+            <span class="step-badge" aria-hidden="true">03</span>
+            <div>
+              <h2 id="results-title">Results</h2>
+              <p class="section-desc">Headline numbers, sentiment mix, top themes and review-level detail for every analyzed review.</p>
+            </div>
+          </div>
+          <div class="results-meta">
+            <span class="updated" id="results-updated">Waiting for results</span>
+            <button type="button" class="btn btn-ghost" id="refresh-results" data-loading="false">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+              <span class="btn-label" id="refresh-results-label">Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback results-banner" id="results-feedback" role="status" hidden>
+          <span class="feedback-icon" aria-hidden="true"></span>
+          <span class="feedback-text"></span>
+        </div>
+
+        <!-- Loading -->
+        <div class="results-state" id="results-loading" data-state="loading" role="status" aria-live="polite">
+          <div class="state-heading"><span class="spinner" aria-hidden="true"></span><span>Loading results...</span></div>
+          <div class="skeleton-kpis" aria-hidden="true">
+            <div class="skeleton skeleton-kpi"></div>
+            <div class="skeleton skeleton-kpi"></div>
+            <div class="skeleton skeleton-kpi"></div>
+            <div class="skeleton skeleton-kpi"></div>
+            <div class="skeleton skeleton-kpi"></div>
+            <div class="skeleton skeleton-kpi"></div>
+          </div>
+          <div class="skeleton-charts" aria-hidden="true">
+            <div class="skeleton skeleton-chart"></div>
+            <div class="skeleton skeleton-chart"></div>
+          </div>
+          <div class="skeleton skeleton-table" aria-hidden="true"></div>
+        </div>
+
+        <!-- Error -->
+        <div class="card state-card" id="results-error" data-state="error" hidden>
+          <div class="state-art state-art--error" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <h3>We couldn&rsquo;t load the results</h3>
+          <p id="results-error-message" class="state-error-message">Something went wrong while fetching results.</p>
+          <button type="button" class="btn btn-primary" id="retry-results">Try again</button>
+        </div>
+
+        <!-- Empty -->
+        <div class="card state-card state-card--empty" id="results-empty" data-state="empty" hidden>
+          <div class="state-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>
+          </div>
+          <p class="eyebrow eyebrow--small">No analyzed reviews yet</p>
+          <h3 id="results-empty-title">Your dashboard will appear here</h3>
+          <p id="results-empty-text">Add a batch of reviews in step 01, then run the analysis in step 02. Sentiment counts, average score, themes and urgency will fill this space.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="empty-primary-action">Add reviews</button>
+          </div>
+        </div>
+
+        <!-- Loaded content -->
+        <div class="results-content" id="results-content" hidden>
+          <dl class="kpi-grid" id="kpi-grid" aria-label="Summary of analyzed reviews">
+            <div class="kpi kpi--total">
+              <dt class="kpi-label">Reviews analyzed</dt>
+              <dd class="kpi-value" id="kpi-total">0</dd>
+              <dd class="kpi-sub">From your uploaded batches</dd>
+            </div>
+            <div class="kpi kpi--positive">
+              <dt class="kpi-label"><span class="kpi-dot kpi-dot--positive" aria-hidden="true"></span>Positive</dt>
+              <dd class="kpi-value" id="kpi-positive">0</dd>
+              <dd class="kpi-sub" id="kpi-positive-sub">0% of analyzed</dd>
+            </div>
+            <div class="kpi kpi--neutral">
+              <dt class="kpi-label"><span class="kpi-dot kpi-dot--neutral" aria-hidden="true"></span>Neutral</dt>
+              <dd class="kpi-value" id="kpi-neutral">0</dd>
+              <dd class="kpi-sub" id="kpi-neutral-sub">0% of analyzed</dd>
+            </div>
+            <div class="kpi kpi--negative">
+              <dt class="kpi-label"><span class="kpi-dot kpi-dot--negative" aria-hidden="true"></span>Negative</dt>
+              <dd class="kpi-value" id="kpi-negative">0</dd>
+              <dd class="kpi-sub" id="kpi-negative-sub">0% of analyzed</dd>
+            </div>
+            <div class="kpi kpi--score" id="kpi-score-card">
+              <dt class="kpi-label">Average score <span class="kpi-range" aria-hidden="true">-1 to +1</span></dt>
+              <dd class="kpi-value" id="kpi-avg-score">0.00</dd>
+              <dd class="kpi-meter" aria-hidden="true">
+                <span class="kpi-meter-track"><span class="kpi-meter-marker" id="kpi-avg-marker"></span></span>
+              </dd>
+              <dd class="kpi-sub" id="kpi-avg-sub">Mixed / neutral</dd>
+            </div>
+            <div class="kpi kpi--urgency">
+              <dt class="kpi-label"><span class="kpi-dot kpi-dot--urgency" aria-hidden="true"></span>High urgency</dt>
+              <dd class="kpi-value" id="kpi-high-urgency">0</dd>
+              <dd class="kpi-sub" id="kpi-high-urgency-sub">0% of analyzed</dd>
+            </div>
+          </dl>
+
+          <div class="charts-grid">
+            <article class="card chart-card" aria-labelledby="sentiment-chart-title">
+              <header class="chart-head">
+                <h3 id="sentiment-chart-title">Sentiment distribution</h3>
+                <p class="chart-note" id="sentiment-note">How analyzed reviews split across positive, neutral and negative.</p>
+              </header>
+              <div class="sentiment-layout">
+                <div class="chart-box chart-box--doughnut" id="sentiment-chart-box">
+                  <canvas id="sentiment-chart" role="img" aria-label="Sentiment distribution chart"></canvas>
+                  <div class="chart-overlay" id="sentiment-overlay" hidden></div>
+                </div>
+                <ul class="legend" id="sentiment-legend" aria-label="Sentiment counts"></ul>
+              </div>
+            </article>
+
+            <article class="card chart-card" aria-labelledby="themes-chart-title">
+              <header class="chart-head">
+                <h3 id="themes-chart-title">Most mentioned themes</h3>
+                <p class="chart-note" id="themes-note">Themes that appear most often across the analyzed reviews.</p>
+              </header>
+              <div class="chart-box chart-box--themes" id="themes-chart-box">
+                <canvas id="themes-chart" role="img" aria-label="Top themes bar chart"></canvas>
+                <div class="chart-overlay" id="themes-overlay" hidden></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card table-card" aria-labelledby="feedback-table-title">
+            <header class="table-head">
+              <div>
+                <h3 id="feedback-table-title">Feedback table</h3>
+                <p class="chart-note">Every analyzed review with its sentiment, score, themes and urgency.</p>
+              </div>
+              <span class="count-pill" id="table-count">0 reviews</span>
+            </header>
+            <p class="table-scroll-hint" id="table-scroll-hint">Scroll the table sideways to see every column.</p>
+            <div class="table-scroll" id="table-scroll" role="region" aria-labelledby="feedback-table-title" aria-describedby="table-scroll-hint" tabindex="0">
+              <table class="feedback-table" id="feedback-table">
+                <caption class="visually-hidden">Analyzed reviews with sentiment, score, themes and urgency</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-review">Review</th>
+                    <th scope="col" class="col-sentiment">Sentiment</th>
+                    <th scope="col" class="col-score">Score</th>
+                    <th scope="col" class="col-themes">Themes</th>
+                    <th scope="col" class="col-urgency">Urgency</th>
+                  </tr>
+                </thead>
+                <tbody id="feedback-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <p class="source-note">Source: reviews stored in the local CORA SQLite database, analyzed by Google Gemini. Figures refresh after every analysis run or when you press Refresh.</p>
+        </div>
       </section>
     </main>
 
     <footer class="footer">
-      Runs locally on Flask + SQLite · no build step · Gemini API key stays in <code>.env</code>
+      <p><strong>CORA</strong> &middot; Customer Opinion &amp; Review Analytics &middot; Software Engineering Lab 1, NMIMS</p>
+      <p>Runs locally on Flask + SQLite. The Google Gemini API key stays on the server in <code>.env</code> and is never sent to the browser.</p>
     </footer>
   </div>
 
+  <div class="visually-hidden" id="sr-status" aria-live="polite" aria-atomic="true"></div>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 </body>
 </html>
