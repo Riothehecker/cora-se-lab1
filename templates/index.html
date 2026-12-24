@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CORA turns customer reviews into sentiment, themes and urgency insights.">
+  <title>CORA · Customer Opinion &amp; Review Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CORA home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-copy">
+          <strong>CORA</strong>
+          <span>Customer Opinion &amp; Review Analytics</span>
+        </span>
+      </a>
+      <span id="service-status" class="status" data-state="checking" role="status">Checking server…</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Software Engineering Lab 1 · v1</p>
+        <h1 id="page-title">Customer feedback, turned into a clear picture.</h1>
+        <p class="lede">
+          CORA will take reviews, extract sentiment, themes and urgency with Gemini,
+          and present the results in one dashboard. The project skeleton is ready;
+          the pipeline, API and dashboard come next.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="skeleton-title">
+        <div class="card-head">
+          <h2 id="skeleton-title">Skeleton status</h2>
+          <span class="pill">Step 2 of 6</span>
+        </div>
+        <ul class="checklist">
+          <li data-done="true">Flask app shell and health check</li>
+          <li data-done="true">SQLite schema for batches and reviews</li>
+          <li data-done="true">20 sample reviews in <code>data/sample_reviews.csv</code></li>
+          <li data-done="false">Gemini analysis pipeline with strict JSON validation</li>
+          <li data-done="false">Upload, analyze and results API routes</li>
+          <li data-done="false">Single-page dashboard with charts and states</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Runs locally on Flask + SQLite · no build step · Gemini API key stays in <code>.env</code>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
