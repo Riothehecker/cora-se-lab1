@@ -49,7 +49,7 @@ CORA is built by specialist bots coordinated by MausBot (Chief of Staff). Every 
 ## 2. Branch and commit map (verified with `git log --all --graph --oneline --decorate`)
 
 ```text
-* 6cb1f3f (feature/docs, qa/step-3)   docs(qa): pass Step 3 frontend dashboard gate
+* 6cb1f3f (qa/step-3)   docs(qa): pass Step 3 frontend dashboard gate
 * 77e811a (feature/frontend)          feat(frontend): build CORA dashboard with intake, analysis and Chart.js results
 * 466b699 (qa/step-2)                 docs(qa): pass Step 2 API and SQLite persistence gate
 * abd0c58 (feature/backend)           feat(backend): wire review intake, analysis and results API
@@ -58,6 +58,8 @@ CORA is built by specialist bots coordinated by MausBot (Chief of Staff). Every 
 * afdbafd (feature/data-analysis)     feat(analysis): add Gemini review pipeline with strict validation and tests
 * 463b9b2 (main)                      chore: baseline skeleton before CORA team build
 ```
+
+Current `feature/docs` tip = Step 4 documentation commit, parent `6cb1f3f`; identify with `git log feature/docs -1`.
 
 | Step | Owner | Feature branch | Feature commit | QA branch head | QA verdict | QA report |
 |---|---|---|---|---|---|---|
